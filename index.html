@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotham: The Bricks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">GOTHAM: THE BRICKS</h1>
+
+    <div id="menuScreen" class="panel">
+
+        <div class="difficulty-box">
+            <button class="difficulty active" data-diff="easy">Easy</button>
+            <button class="difficulty" data-diff="medium">Medium</button>
+            <button class="difficulty" data-diff="hard">Hard</button>
+        </div>
+
+        <div class="menu-buttons">
+            <button id="startBtn">START</button>
+            <button id="instructionsBtn">NAVODILA</button>
+            <button id="leaderboardBtn">LESTVICA</button>
+        </div>
+
+
+    </div>
+
+    <div id="instructionsScreen" class="panel hidden">
+        <h2>Navodila</h2>
+        <p>Premik ploščka: <b>←</b> in <b>→</b></p>
+        <p>Pavza: <b>P</b></p>
+        <p>Cilj: razbij vse opeke.</p>
+        <p>Rumene & zelene opeke so bonusi.</p>
+        <button id="backBtn">NAZAJ</button>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+        <div class="hud panel">
+            <div>Točke: <span id="score">0</span></div>
+            <div>Čas: <span id="time">00:00</span></div>
+            <div>Nivo: <span id="level">1</span></div>
+            <div>Življenja: <span id="lives">3</span></div>
+        </div>
+
+        <canvas id="canvas" width="800" height="500" onmousemove="onMouseMove(event)"></canvas>
+
+        <div class="controls panel">
+            <button id="pauseBtn">PAVZA</button>
+            <button id="resumeBtn">NADALJUJ</button>
+            <button id="endBtn">KONEC</button>
+        </div>
+    </div>
+
+    <div id="winScreen" class="panel hidden">
+        <h2>ZMAGA!</h2>
+        <p>Batman je rešil Gotham.</p>
+        <p>Točke: <span id="winScore">0</span></p>
+        <p>Čas: <span id="winTime">00:00</span></p>
+        <div class="save-score-box">
+            <input type="text" id="winNameInput" maxlength="12" placeholder="Tvoje ime..." />
+            <button id="saveWinScoreBtn">SHRANI REZULTAT</button>
+        </div>
+        <button id="playAgainBtn">IGRAJ ZNOVA</button>
+    </div>
+
+    <div id="loseScreen" class="panel hidden">
+        <h2>GAME OVER</h2>
+        <p>Zlobneži so prevzeli Gotham.</p>
+        <p>Točke: <span id="loseScore">0</span></p>
+        <p>Čas: <span id="loseTime">00:00</span></p>
+        <div class="save-score-box">
+            <input type="text" id="loseNameInput" maxlength="12" placeholder="Tvoje ime..." />
+            <button id="saveLoseScoreBtn">SHRANI REZULTAT</button>
+        </div>
+        <button id="retryBtn">POSKUSI ZNOVA</button>
+    </div>
+
+    <div id="leaderboardScreen" class="panel hidden">
+        <h2>LESTVICA REZULTATOV</h2>
+        <div id="leaderboardTable"></div>
+        <button id="lbBackBtn">NAZAJ</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

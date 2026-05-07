@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url("gotham.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 52px;
+    margin-bottom: 25px;
+    letter-spacing: 4px;
+    color: #facc15;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+}
+
+.panel {
+    background: rgba(10, 15, 28, 0.88);
+    border: 2px solid rgba(250, 204, 21, 0.35);
+    border-radius: 0;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+}
+
+.hidden {
+    display: none;
+}
+
+.difficulty-box,
+.menu-buttons,
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+button {
+    padding: 12px 22px;
+    border: 2px solid #facc15;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #facc15;
+    color: #111827;
+    transition: 0.15s;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: #111827;
+    color: #facc15;
+}
+
+.difficulty.active {
+    background: #111827;
+    color: #facc15;
+    border: 2px solid #facc15;
+}
+
+#menuScreen,
+#instructionsScreen,
+#winScreen,
+#loseScreen,
+#leaderboardScreen {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+canvas {
+    background: #030712;
+    border: 3px solid #facc15;
+    border-radius: 0;
+    box-shadow: 0 0 40px rgba(0,0,0,0.9);
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.controls {
+    margin-top: 15px;
+}
+
+.best-box {
+    margin-top: 25px;
+}
+
+@media (max-width: 850px) {
+    .title {
+        font-size: 34px;
+    }
+
+    .hud {
+        justify-content: center;
+    }
+}
+
+.save-score-box {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+.save-score-box input[type="text"] {
+    padding: 10px 14px;
+    border-radius: 0;
+    border: 2px solid #facc15;
+    background: #111827;
+    color: white;
+    font-size: 15px;
+    width: 180px;
+    outline: none;
+}
+
+#leaderboardTable {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 18px;
+}
+
+#leaderboardTable table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+#leaderboardTable th {
+    background: rgba(250, 204, 21, 0.15);
+    color: #facc15;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(250,204,21,0.3);
+}
+
+#leaderboardTable td {
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #e5e7eb;
+}
+
+#leaderboardTable tr:first-child td {
+    color: #facc15;
+    font-weight: bold;
+}
